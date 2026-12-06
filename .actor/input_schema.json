@@ -1,5 +1,6 @@
 {
   "title": "Booly Public Intelligence Actor Input",
+  "description": "Configure which official US public-data feed to extract (CPSC recalls, Google OSV AI CVEs, SAM.gov RFPs, Federal GSA surplus auctions, or 50-state Auto OTD tax/doc-fee benchmarks).",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -15,6 +16,13 @@
         "gsa_surplus",
         "auto_otd_50state"
       ],
+      "enumTitles": [
+        "US CPSC Product Recalls (Full Refund)",
+        "Google OSV AI/ML Supply-Chain CVEs",
+        "US Federal SAM.gov AI/Software RFPs",
+        "Federal GSA Surplus Auction Lots",
+        "50-State Auto Dealer Doc-Fee & OTD Benchmarks"
+      ],
       "editor": "select"
     },
     "maxItems": {
@@ -23,7 +31,8 @@
       "description": "Maximum number of structured rows to push to the Apify Dataset.",
       "default": 25,
       "minimum": 1,
-      "maximum": 200
+      "maximum": 200,
+      "editor": "number"
     },
     "stateFilter": {
       "title": "Optional 2-Letter US State Filter (e.g. OH, CA, TX)",
@@ -34,8 +43,14 @@
     },
     "askingPriceUsd": {
       "title": "Vehicle Asking Price USD (for auto_otd_50state mode)",
-      "type": "number",
-      "default": 25000
+      "type": "integer",
+      "description": "Vehicle asking price in whole US dollars used to compute statutory dealer doc-fee caps and fair Out-The-Door (OTD) prices.",
+      "default": 25000,
+      "minimum": 500,
+      "maximum": 500000,
+      "unit": "USD",
+      "editor": "number"
     }
-  }
+  },
+  "required": []
 }
