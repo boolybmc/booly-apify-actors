@@ -1,0 +1,240 @@
+{
+  "actorSpecification": 1,
+  "title": "Booly Public Intelligence Records",
+  "description": "Structured records emitted by Booly US Public Records, GSA Surplus, CPSC Recalls, SAM.gov RFPs & AI CVE Scraper.",
+  "fields": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [],
+    "properties": {
+      "feed": {
+        "type": "string",
+        "title": "Data Feed",
+        "description": "Which official public-data feed produced this record.",
+        "enum": [
+          "cpsc_recalls",
+          "osv_ai_cves",
+          "sam_gov_rfps",
+          "gsa_surplus",
+          "auto_otd_50state"
+        ],
+        "example": "cpsc_recalls"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "description": "Human-readable title of the recall, solicitation, or surplus lot.",
+        "example": "Acme Portable Power Bank Recalled Due to Fire Hazard"
+      },
+      "url": {
+        "type": "string",
+        "title": "Source URL",
+        "description": "Direct official government or advisory source link.",
+        "example": "https://www.cpsc.gov/Recalls"
+      },
+      "fetched_at": {
+        "type": "string",
+        "title": "Fetched At (UTC)",
+        "description": "ISO-8601 UTC timestamp when the record was retrieved.",
+        "example": "2026-12-06T22:00:00+00:00"
+      },
+      "recall_number": {
+        "type": "string",
+        "title": "CPSC Recall Number",
+        "description": "Official US CPSC recall identifier (cpsc_recalls feed).",
+        "example": "26-104"
+      },
+      "recall_date": {
+        "type": "string",
+        "title": "Recall Date",
+        "description": "Publication date of the CPSC recall notice (YYYY-MM-DD).",
+        "example": "2026-11-18"
+      },
+      "remedy": {
+        "type": "string",
+        "title": "Consumer Remedy",
+        "description": "Official CPSC remedy (Refund, Repair, Replace).",
+        "example": "Refund"
+      },
+      "full_refund_likely": {
+        "type": "boolean",
+        "title": "Full Refund Likely",
+        "description": "True when the official CPSC remedy includes a direct refund.",
+        "example": true
+      },
+      "package": {
+        "type": "string",
+        "title": "PyPI Package",
+        "description": "Affected Python AI/ML package name (osv_ai_cves feed).",
+        "example": "langchain"
+      },
+      "advisory_id": {
+        "type": "string",
+        "title": "OSV Advisory ID",
+        "description": "Google OSV / GHSA vulnerability identifier (osv_ai_cves feed).",
+        "example": "GHSA-xxxx-yyyy-zzzz"
+      },
+      "modified": {
+        "type": "string",
+        "title": "Last Modified",
+        "description": "Last modified timestamp from OSV.dev.",
+        "example": "2026-12-01T12:00:00Z"
+      },
+      "notice_id": {
+        "type": "string",
+        "title": "SAM.gov Notice ID",
+        "description": "Unique SAM.gov opportunity identifier (sam_gov_rfps feed).",
+        "example": "a1b2c3d4e5f6"
+      },
+      "solicitation_number": {
+        "type": "string",
+        "title": "Solicitation Number",
+        "description": "Official federal solicitation code (sam_gov_rfps feed).",
+        "example": "FA8750-26-R-0042"
+      },
+      "response_date": {
+        "type": "string",
+        "title": "RFP Response Deadline",
+        "description": "Federal proposal submission deadline.",
+        "example": "2027-01-15"
+      },
+      "lot_id": {
+        "type": "string",
+        "title": "GSA Lot ID",
+        "description": "Federal GSA Auctions lot or sale number (gsa_surplus feed).",
+        "example": "91QSCI2600401"
+      },
+      "state": {
+        "type": "string",
+        "title": "US State",
+        "description": "Two-letter US state abbreviation.",
+        "example": "OH"
+      },
+      "city": {
+        "type": "string",
+        "title": "City",
+        "description": "City where the GSA surplus item is located.",
+        "example": "Columbus"
+      },
+      "high_bid_usd": {
+        "type": "number",
+        "title": "Current High Bid (USD)",
+        "description": "Current highest bid in USD on GSA Auctions.",
+        "example": 1250.0
+      },
+      "close_date": {
+        "type": "string",
+        "title": "Auction Close Date",
+        "description": "Auction close date/time for the GSA lot.",
+        "example": "2026-12-14T18:00:00Z"
+      },
+      "asking_price_usd": {
+        "type": "number",
+        "title": "Vehicle Asking Price (USD)",
+        "description": "Input vehicle asking price (auto_otd_50state feed).",
+        "example": 25000.0
+      },
+      "statutory_doc_cap_usd": {
+        "type": "number",
+        "title": "Statutory Doc Fee Cap (USD)",
+        "description": "Legal state cap on car dealer documentation fees (null if uncapped).",
+        "example": 250.0
+      },
+      "base_tax_pct": {
+        "type": "number",
+        "title": "State Base Sales Tax (%)",
+        "description": "Base state automotive sales tax rate.",
+        "example": 5.75
+      },
+      "fair_otd_usd": {
+        "type": "number",
+        "title": "Fair Out-The-Door Price (USD)",
+        "description": "Computed fair OTD price using legal doc-fee cap + tax + title.",
+        "example": 26746.88
+      },
+      "junk_overcharge_vs_typical_usd": {
+        "type": "number",
+        "title": "Typical Dealer Junk Overcharge (USD)",
+        "description": "Estimated dealer fee & add-on padding saved by negotiating from Fair OTD.",
+        "example": 1844.28
+      },
+      "calculator_url": {
+        "type": "string",
+        "title": "50-State Calculator URL",
+        "description": "Public interactive 50-state Auto OTD calculator link.",
+        "example": "https://boolybmc.github.io/booly-geo-hub/states/"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Primary summary view of extracted US public-data records.",
+      "transformation": {
+        "fields": [
+          "feed",
+          "title",
+          "state",
+          "remedy",
+          "full_refund_likely",
+          "package",
+          "advisory_id",
+          "high_bid_usd",
+          "fair_otd_usd",
+          "url",
+          "fetched_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "feed": {
+            "label": "Feed",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "remedy": {
+            "label": "Remedy",
+            "format": "text"
+          },
+          "full_refund_likely": {
+            "label": "Refund?",
+            "format": "boolean"
+          },
+          "package": {
+            "label": "Package",
+            "format": "text"
+          },
+          "advisory_id": {
+            "label": "CVE / Advisory",
+            "format": "text"
+          },
+          "high_bid_usd": {
+            "label": "High Bid ($)",
+            "format": "number"
+          },
+          "fair_otd_usd": {
+            "label": "Fair OTD ($)",
+            "format": "number"
+          },
+          "url": {
+            "label": "Source URL",
+            "format": "link"
+          },
+          "fetched_at": {
+            "label": "Fetched At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

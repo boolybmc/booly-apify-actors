@@ -15,16 +15,32 @@ class TestBoolyApifyActor(unittest.TestCase):
         rows = run_extraction({"mode": "auto_otd_50state", "stateFilter": ""})
         self.assertGreaterEqual(len(rows), 15)
 
-    def test_apify_input_schema_v1_strict_fields(self) -> None:
+    def test_apify_schemas_v1_strict_fields(self) -> None:
         root = Path(__file__).resolve().parent.parent
-        schema = json.loads((root / ".actor" / "input_schema.json").read_text(encoding="utf-8"))
-        self.assertEqual(schema["schemaVersion"], 1)
-        self.assertEqual(schema["type"], "object")
+        actor = json.loads((root / ".actor" / "actor.json").read_text(encoding="utf-8"))
+        self.assertEqual(actor["actorSpecification"], 1)
+        self.assertEqual(actor["input"], "./input_schema.json")
+        self.assertEqual(actor["output"], "./output_schema.json")
+        self.assertEqual(actor["storages"]["dataset"], "./dataset_schema.json")
+
+        inp = json.loads((root / ".actor" / "input_schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(inp["schemaVersion"], 1)
         allowed_types = {"string", "boolean", "integer", "object", "array"}
-        for name, prop in schema["properties"].items():
+        for name, prop in inp["properties"].items():
             self.assertIn("title", prop, f"{name} missing title")
             self.assertIn("description", prop, f"{name} missing description")
-            self.assertIn(prop.get("type"), allowed_types, f"{name} invalid Apify v1 type: {prop.get('type')}")
+            self.assertIn(prop.get("type"), allowed_types, f"{name} invalid type")
+
+        out = json.loads((root / ".actor" / "output_schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(out["actorOutputSchemaVersion"], 1)
+        self.assertIn("results", out["properties"])
+        self.assertEqual(out["properties"]["results"]["type"], "string")
+        self.assertIn("{{links.apiDefaultDatasetUrl}}", out["properties"]["results"]["template"])
+
+        ds = json.loads((root / ".actor" / "dataset_schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(ds["actorSpecification"], 1)
+        self.assertIn("overview", ds["views"])
+        self.assertGreaterEqual(len(ds["fields"]["properties"]), 20)
 
 
 if __name__ == "__main__":

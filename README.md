@@ -1,18 +1,42 @@
-# Booly Open Labs — Ready-to-Deploy Apify Store Pay-Per-Event Actor
+# US Public Records, GSA Surplus, CPSC Recalls, SAM.gov RFPs & AI CVEs
 
-Monetizable **Apify Store** Actor (`USD` credit-card Pay-Per-Event pricing) that extracts live official US public-records & developer intelligence straight into structured Apify Datasets:
-1. **`cpsc_recalls`** — Official US CPSC (`saferproducts.gov`) full-refund product recalls
-2. **`osv_ai_cves`** — Live Google `OSV.dev` AI/ML Python supply-chain vulnerabilities (`PyTorch`, `LangChain`, `vLLM`, `LiteLLM`, `Gradio`, `MLflow`, `Transformers`, `Ray`)
-3. **`sam_gov_rfps`** — Active US Federal `SAM.gov` AI/software solicitations
-4. **`gsa_surplus`** — Official US Federal GSA Auctions surplus lots (vehicles, computers, equipment, filterable by US state)
-5. **`auto_otd_50state`** — Statutory car dealer doc-fee caps & fair Out-The-Door (OTD) benchmarks
+Extract clean, structured JSON/CSV/Excel datasets from **5 official US public-records & developer intelligence feeds** with **zero external API keys required**.
 
-## 60-Second Deployment to Apify Store (Earns USD via Credit Card)
-1. Sign in to [Apify Console](https://console.apify.com/actors) → **Create new** → **Link Git Repository**.
-2. Paste `https://github.com/boolybmc/booly-apify-actors` → Build.
-3. Open **Publication → Monetization** → enable **Pay-Per-Event** (uses `.actor/pay_per_event.json`: `$0.005/start` + `$0.002/record`) → Publish to Apify Store!
+## Supported Feeds (`mode`)
 
-## Companion x402 Base USDC & Hosted MCP Rails
-- **Hosted Streamable HTTP MCP:** `https://booly-os-private-gateway.onrender.com/mcp`
-- **RapidAPI OpenAPI 3.0.3 Import Spec:** `https://booly-os-private-gateway.onrender.com/rapidapi/openapi.json`
-- **x402scan (14 Live Base USDC APIs):** https://www.x402scan.com/server/66d5ad95-c2b2-4f43-9909-16e5c446ce4f
+1. **`cpsc_recalls`** — Official US CPSC (`saferproducts.gov`) consumer product recalls, including remedy type (`Refund`, `Repair`, `Replace`) and `full_refund_likely` flags.
+2. **`osv_ai_cves`** — Live Google `OSV.dev` supply-chain vulnerability advisories across core Python AI/ML packages (`torch`, `transformers`, `langchain`, `vllm`, `litellm`, `gradio`, `mlflow`, `ray`).
+3. **`sam_gov_rfps`** — Active US Federal `SAM.gov` AI & software contract solicitations with solicitation numbers, response deadlines, and official notice links.
+4. **`gsa_surplus`** — Live US Federal GSA Auctions surplus lots (vehicles, electronics, equipment) filterable by 2-letter US state (`stateFilter`).
+5. **`auto_otd_50state`** — Statutory car dealer documentation-fee caps, state sales tax rates, fair Out-The-Door (OTD) prices, and estimated dealer junk-fee overcharges across US states.
+
+## Input Example
+
+```json
+{
+  "mode": "cpsc_recalls",
+  "maxItems": 25,
+  "stateFilter": "OH",
+  "askingPriceUsd": 25000
+}
+```
+
+## Output Example (Dataset Item)
+
+```json
+{
+  "feed": "cpsc_recalls",
+  "recall_number": "26-104",
+  "title": "Portable Power Bank Recalled Due to Fire and Burn Hazards",
+  "recall_date": "2026-11-18",
+  "remedy": "Refund",
+  "full_refund_likely": true,
+  "url": "https://www.cpsc.gov/Recalls",
+  "fetched_at": "2026-12-06T22:00:00+00:00"
+}
+```
+
+## Why Use This Actor?
+- **Official Public APIs Only:** Fast, reliable structured extraction directly from `saferproducts.gov`, `api.osv.dev`, `sam.gov`, `api.gsa.gov`, and verified statutory state tax/doc-fee tables.
+- **AI-Agent & MCP Ready:** Full Apify Input Schema, Output Schema, and Dataset Schema with typed columns and direct clickable source URLs.
+- **Pay-Per-Event Pricing:** Only pay for the exact structured records extracted into your Dataset.

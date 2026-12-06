@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Booly US Public Intelligence Dataset Output",
+  "description": "Structured JSON/CSV/Excel public-data records extracted from official US CPSC, Google OSV, SAM.gov, Federal GSA Auctions, or 50-state Auto OTD feeds.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Extracted Public Intelligence Records",
+      "description": "Default dataset containing all extracted structured records with source URLs and timestamps.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
