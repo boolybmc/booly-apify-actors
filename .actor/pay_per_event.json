@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor run start",
+    "eventDescription": "Base initialization fee per run.",
+    "eventPriceUsd": 0.005
+  },
+  "record-extracted": {
+    "eventTitle": "Structured public-data record extracted",
+    "eventDescription": "Charged per verified public-data record written to Dataset.",
+    "eventPriceUsd": 0.002
+  }
+}

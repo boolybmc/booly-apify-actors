@@ -1,0 +1,41 @@
+{
+  "title": "Booly Public Intelligence Actor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Data Feed Mode",
+      "type": "string",
+      "description": "Select which live official public-data feed to extract into your Apify Dataset.",
+      "default": "cpsc_recalls",
+      "enum": [
+        "cpsc_recalls",
+        "osv_ai_cves",
+        "sam_gov_rfps",
+        "gsa_surplus",
+        "auto_otd_50state"
+      ],
+      "editor": "select"
+    },
+    "maxItems": {
+      "title": "Maximum Items",
+      "type": "integer",
+      "description": "Maximum number of structured rows to push to the Apify Dataset.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "stateFilter": {
+      "title": "Optional 2-Letter US State Filter (e.g. OH, CA, TX)",
+      "type": "string",
+      "description": "Used for GSA surplus state filtering or 50-state Auto OTD calculation.",
+      "default": "OH",
+      "editor": "textfield"
+    },
+    "askingPriceUsd": {
+      "title": "Vehicle Asking Price USD (for auto_otd_50state mode)",
+      "type": "number",
+      "default": 25000
+    }
+  }
+}

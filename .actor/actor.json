@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "booly-us-public-records-and-deals-intel",
+  "title": "US Public Records, Federal GSA Surplus, CPSC Recalls, SAM.gov RFPs & AI CVE Scraper",
+  "description": "All-in-one Web2 & AI-agent public-data scraper: extracts live US Federal GSA surplus auction lots, SAM.gov active AI/cyber federal solicitations, US CPSC full-refund product recalls (saferproducts.gov), Google OSV.dev AI/ML supply-chain CVEs, and 50-state statutory car dealer doc-fee OTD calculations. Zero external API keys required \u2014 pure official public JSON APIs.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-stdlib-actor"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
